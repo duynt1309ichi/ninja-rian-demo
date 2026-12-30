@@ -20,3 +20,10 @@ body { padding: 0; margin: 0 }
 @media (orientation: portrait) {
   body.unity-mobile #rotate-overlay { display: flex }
 }
+
+body { background: #14101f; color: #e9e4f5 }
+#unity-container.unity-desktop #unity-canvas { display: block; border-radius: 8px }
+#unity-build-title { float: left; margin: 0; font-size: 15px; line-height: 1.5; padding-top: 10px }
+#unity-build-title b { display: inline-block; min-width: 12px; padding: 1px 7px; border: 1px solid #6d5f94; border-radius: 5px; text-align: center }
+#unity-fullscreen-button { margin-top: 4px }
+#loading-note { width: 260px; margin: 14px 0 0 -52px; font: 14px/1.4 arial; text-align: center; color: #cfc8e0 }

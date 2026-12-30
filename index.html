@@ -22,11 +22,12 @@
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <p id="loading-note">Loading about 44 MB. The first start can take a minute.</p>
       </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Ninja Rian</div>
+        <div id="unity-build-title"><b>A</b> <b>D</b> move &nbsp; <b>W</b> jump (twice for double jump) &nbsp; <b>J</b> sword &nbsp; <b>K</b> throw &nbsp; <b>L</b> dash &nbsp; <b>Esc</b> pause</div>
       </div>
     </div>
     <script>
@@ -125,8 +126,14 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "896px";
-        canvas.style.height = "414px";
+        // Fill the window but keep the game's aspect ratio, with room for the key guide.
+        var fit = function () {
+          var w = Math.max(320, Math.min(innerWidth - 32, (innerHeight - 96) * 896 / 414));
+          canvas.style.width = Math.floor(w) + "px";
+          canvas.style.height = Math.floor(w * 414 / 896) + "px";
+        };
+        fit();
+        addEventListener("resize", fit);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
